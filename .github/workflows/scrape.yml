@@ -1,0 +1,80 @@
+name: Scrape tap lists
+
+on:
+  schedule:
+    # GitHub cron is UTC. These approximate 11:30 AM and 5:30 PM Pacific (PST);
+    # during daylight time they land an hour later, which is fine for this use.
+    - cron: "30 19 * * *"
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Optional: space-separated venue ids to scrape (blank = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+
+      - name: Install Chromium (Playwright)
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            playwright install-deps chromium
+          else
+            playwright install --with-deps chromium
+          fi
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Scrape
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          if [ -n "$ONLY" ]; then
+            python -m scraper.run --only $ONLY
+          else
+            python -m scraper.run
+          fi
+
+      - name: Validate output against schema
+        run: python -m scraper.validate
+
+      - name: Commit updated taplist
+        run: |
+          git config user.name "tap-radar-bot"
+          git config user.email "tap-radar-bot@users.noreply.github.com"
+          git add docs/data/taplist.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(data): update taplist $(date -u +'%Y-%m-%dT%H:%MZ')"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi
