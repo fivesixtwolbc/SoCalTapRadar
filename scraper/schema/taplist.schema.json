@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "taplist.schema.json",
+  "title": "SoCal Tap Radar taplist.json",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "new_window_hours", "venues"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "new_window_hours": { "type": "integer", "minimum": 1 },
+    "venues": { "type": "array", "items": { "$ref": "#/$defs/venue" } }
+  },
+  "$defs": {
+    "venue": {
+      "type": "object",
+      "required": ["id", "name", "region", "lat", "lng", "source_type", "url", "status", "taps"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string" },
+        "branch": { "type": ["string", "null"] },
+        "region": { "enum": ["Long Beach", "OC", "LA", "SD", "SLO"] },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+        "dog_friendly": { "type": ["boolean", "null"] },
+        "has_food": { "type": ["boolean", "null"] },
+        "is_taproom_only": { "type": ["boolean", "null"] },
+        "maps_url": { "type": ["string", "null"] },
+        "source_type": { "enum": ["untappd", "taphunter", "custom_html"] },
+        "url": { "type": "string" },
+        "status": { "enum": ["ok", "stale_empty", "stale_error", "empty"] },
+        "error": { "type": ["string", "null"] },
+        "last_success": { "type": ["string", "null"] },
+        "last_attempt": { "type": ["string", "null"] },
+        "taps": { "type": "array", "items": { "$ref": "#/$defs/tap" } }
+      }
+    },
+    "tap": {
+      "type": "object",
+      "required": ["beer", "is_guest", "normalized_style", "style_tags", "abv", "first_seen"],
+      "properties": {
+        "beer": { "type": "string", "minLength": 1 },
+        "brewery": { "type": ["string", "null"] },
+        "is_guest": { "type": "boolean" },
+        "raw_style": { "type": ["string", "null"] },
+        "normalized_style": { "type": "string" },
+        "style_tags": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "abv": { "type": ["number", "null"], "minimum": 0, "maximum": 20 },
+        "first_seen": { "type": "string" },
+        "last_seen": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

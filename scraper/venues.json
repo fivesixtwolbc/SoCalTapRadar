@@ -1,0 +1,50 @@
+[
+  {
+    "id": "example-untappd",
+    "enabled": false,
+    "name": "Example Taproom (Untappd)",
+    "branch": null,
+    "region": "Long Beach",
+    "lat": 33.7701,
+    "lng": -118.1937,
+    "dog_friendly": true,
+    "has_food": false,
+    "is_taproom_only": false,
+    "maps_url": "https://maps.google.com/?q=Long+Beach+CA",
+    "source_type": "untappd",
+    "url": "https://untappd.com/v/REPLACE-ME/00000"
+  },
+  {
+    "id": "example-taphunter",
+    "enabled": false,
+    "name": "Example Brewery (TapHunter)",
+    "branch": null,
+    "region": "OC",
+    "lat": 33.6595,
+    "lng": -117.9988,
+    "dog_friendly": true,
+    "has_food": true,
+    "is_taproom_only": true,
+    "maps_url": "https://maps.google.com/?q=Costa+Mesa+CA",
+    "source_type": "taphunter",
+    "url": "https://REPLACE-ME.example/on-tap",
+    "render_js": true,
+    "wait_selector": ".tap-item"
+  },
+  {
+    "id": "example-custom",
+    "enabled": false,
+    "name": "Example Beer Bar (custom page)",
+    "branch": "Downtown",
+    "region": "SD",
+    "lat": 32.7157,
+    "lng": -117.1611,
+    "dog_friendly": false,
+    "has_food": true,
+    "is_taproom_only": false,
+    "maps_url": "https://maps.google.com/?q=San+Diego+CA",
+    "source_type": "custom_html",
+    "url": "https://REPLACE-ME.example/taplist",
+    "selector": ".beer-card"
+  }
+]

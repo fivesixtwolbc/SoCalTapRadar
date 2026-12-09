@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T17:55:56Z",
+  "new_window_hours": 72,
+  "venues": [
+    {
+      "id": "demo-lb-harbor",
+      "name": "Demo Harbor Taproom",
+      "branch": null,
+      "region": "Long Beach",
+      "lat": 33.7701,
+      "lng": -118.1937,
+      "dog_friendly": true,
+      "has_food": false,
+      "is_taproom_only": true,
+      "maps_url": null,
+      "source_type": "custom_html",
+      "url": "https://example.invalid/taplist",
+      "status": "ok",
+      "error": null,
+      "last_success": "2026-12-09T17:55:56Z",
+      "last_attempt": "2026-12-09T17:55:56Z",
+      "taps": [
+        {
+          "beer": "Sunny Haze",
+          "brewery": "Demo Harbor",
+          "is_guest": false,
+          "raw_style": "Hazy IPA",
+          "normalized_style": "Hazy",
+          "style_tags": [
+            "Hazy",
+            "Hoppy"
+          ],
+          "abv": 6.5,
+          "first_seen": "2026-12-09T07:55:56Z",
+          "last_seen": "2026-12-09T17:55:56Z",
+          "notes": null
+        },
+        {
+          "beer": "Dank Memory",
+          "brewery": "Demo Harbor",
+          "is_guest": false,
+          "raw_style": "West Coast IPA",
+          "normalized_style": "WCIPA",
+          "style_tags": [
+            "WCIPA",
+            "Hoppy"
+          ],
+          "abv": 7.2,
+          "first_seen": "2026-11-19T17:55:56Z",
+          "last_seen": "2026-12-09T17:55:56Z",
+          "notes": null
+        },
+        {
+          "beer": "Coast Pils",
+          "brewery": "Demo Harbor",
+          "is_guest": false,
+          "raw_style": "Czech Pilsner",
+          "normalized_style": "Pilsner / Lager",
+          "style_tags": [
+            "Pilsner / Lager",
+            "Light & Crispy"
+          ],
+          "abv": 4.9,
+          "first_seen": "2026-11-19T17:55:56Z",
+          "last_seen": "2026-12-09T17:55:56Z",
+          "notes": null
+        },
+        {
+          "beer": "Midnight Oil",
+          "brewery": "Demo Harbor",
+          "is_guest": false,
+          "raw_style": "Imperial Stout",
+          "normalized_style": "Stout / Dark",
+          "style_tags": [
+            "Stout / Dark",
+            "Dark & Heavy"
+          ],
+          "abv": 10.5,
+          "first_seen": "2026-11-19T17:55:56Z",
+          "last_seen": "2026-12-09T17:55:56Z",
+          "notes": null
+        },
+        {
+          "beer": "Guest Gose",
+          "brewery": "Faraway Brewing",
+          "is_guest": true,
+          "raw_style": "Gose",
+          "normalized_style": "Sour / Wild",
+          "style_tags": [
+            "Sour / Wild"
+          ],
+          "abv": null,
+          "first_seen": "2026-12-09T07:55:56Z",
+          "last_seen": "2026-12-09T17:55:56Z",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": "demo-oc-bar",
+      "name": "Demo Beer Bar",
+      "branch": "Costa Mesa",
+      "region": "OC",
+      "lat": 33.6595,
+      "lng": -117.9988,
+      "dog_friendly": false,
+      "has_food": true,
+      "is_taproom_only": false,
+      "maps_url": null,
+      "source_type": "custom_html",
+      "url": "https://example.invalid/taplist",
+      "status": "ok",
+      "error": null,
+      "last_success": "2026-12-09T17:55:56Z",
+      "last_attempt": "2026-12-09T17:55:56Z",
+      "taps": [
+        {
+          "beer": "Citra Slam",
+          "brewery": "Example Co",
+          "is_guest": true,
+          "raw_style": "Double IPA",
+          "normalized_style": "WCIPA",
+          "style_tags": [
+            "WCIPA",
+            "Hoppy"
+          ],
+          "abv": 8.5,
+          "first_seen": "2026-11-19T17:55:56Z",
+          "last_seen": "2026-12-09T17:55:56Z",
+          "notes": null
+        },
+        {
+          "beer": "Tart Cherry",
+          "brewery": "Sample Sours",
+          "is_guest": true,
+          "raw_style": "Fruited Sour",
+          "normalized_style": "Sour / Wild",
+          "style_tags": [
+            "Sour / Wild"
+          ],
+          "abv": 5.0,
+          "first_seen": "2026-11-19T17:55:56Z",
+          "last_seen": "2026-12-09T17:55:56Z",
+          "notes": null
+        },
+        {
+          "beer": "Lunch Lager",
+          "brewery": "Other Brewing",
+          "is_guest": true,
+          "raw_style": "Helles Lager",
+          "normalized_style": "Pilsner / Lager",
+          "style_tags": [
+            "Pilsner / Lager",
+            "Light & Crispy"
+          ],
+          "abv": 4.8,
+          "first_seen": "2026-11-19T17:55:56Z",
+          "last_seen": "2026-12-09T17:55:56Z",
+          "notes": null
+        },
+        {
+          "beer": "No ABV Amber",
+          "brewery": "Other Brewing",
+          "is_guest": true,
+          "raw_style": "Amber Ale",
+          "normalized_style": "Dark & Malty",
+          "style_tags": [
+            "Dark & Malty"
+          ],
+          "abv": null,
+          "first_seen": "2026-11-19T17:55:56Z",
+          "last_seen": "2026-12-09T17:55:56Z",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": "demo-sd-stale",
+      "name": "Demo Stale Brewing",
+      "branch": null,
+      "region": "SD",
+      "lat": 32.7157,
+      "lng": -117.1611,
+      "dog_friendly": true,
+      "has_food": false,
+      "is_taproom_only": false,
+      "maps_url": null,
+      "source_type": "custom_html",
+      "url": "https://example.invalid/taplist",
+      "status": "stale_error",
+      "error": "HTTPError: 503",
+      "last_success": "2026-12-07T17:55:56Z",
+      "last_attempt": "2026-12-09T17:55:56Z",
+      "taps": [
+        {
+          "beer": "Cached Pale",
+          "brewery": "Demo Stale",
+          "is_guest": false,
+          "raw_style": "American Pale Ale",
+          "normalized_style": "Hoppy",
+          "style_tags": [
+            "Hoppy"
+          ],
+          "abv": 5.6,
+          "first_seen": "2026-11-19T17:55:56Z",
+          "last_seen": "2026-12-09T17:55:56Z",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": "demo-slo",
+      "name": "Demo Central Coast Ales",
+      "branch": null,
+      "region": "SLO",
+      "lat": 35.2828,
+      "lng": -120.6596,
+      "dog_friendly": true,
+      "has_food": true,
+      "is_taproom_only": false,
+      "maps_url": null,
+      "source_type": "custom_html",
+      "url": "https://example.invalid/taplist",
+      "status": "ok",
+      "error": null,
+      "last_success": "2026-12-09T17:55:56Z",
+      "last_attempt": "2026-12-09T17:55:56Z",
+      "taps": [
+        {
+          "beer": "Oak Porter",
+          "brewery": "Demo CC",
+          "is_guest": false,
+          "raw_style": "Porter",
+          "normalized_style": "Stout / Dark",
+          "style_tags": [
+            "Stout / Dark"
+          ],
+          "abv": 6.0,
+          "first_seen": "2026-11-19T17:55:56Z",
+          "last_seen": "2026-12-09T17:55:56Z",
+          "notes": null
+        },
+        {
+          "beer": "Wheat Wave",
+          "brewery": "Demo CC",
+          "is_guest": false,
+          "raw_style": "Hefeweizen",
+          "normalized_style": "Light & Crispy",
+          "style_tags": [
+            "Light & Crispy"
+          ],
+          "abv": 5.1,
+          "first_seen": "2026-11-19T17:55:56Z",
+          "last_seen": "2026-12-09T17:55:56Z",
+          "notes": null
+        }
+      ]
+    }
+  ]
+}
